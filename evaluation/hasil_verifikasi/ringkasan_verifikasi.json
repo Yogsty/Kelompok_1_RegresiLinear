@@ -1,0 +1,1055 @@
+{
+  "script": {
+    "nama_file": "evaluation/verifikasi_metrik_tersimpan.py",
+    "penanggung_jawab": "Tarisha Ramadhanty (NIM 2023520053)",
+    "peran": "Machine Learning Evaluation Analyst",
+    "versi_python": "3.13.15",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O"
+  },
+  "sumber_data": {
+    "evaluation_metrics": {
+      "path": "model/evaluation_metrics.json",
+      "sha256": "c7ba62f204c42dabef0237ae56220833d1722a3fe77bc0c7af57d0d2ca10d85a"
+    },
+    "model_metadata": {
+      "path": "model/model_metadata.json",
+      "sha256": "02dad00b7b7b2d49174d05e9fab30e235766bc2e9446bb1f5114b47eb1cb90b6"
+    },
+    "data_bersih": {
+      "path": "dataset/processed/data_bersih.csv",
+      "sha256": "1a6bdd3bbb1b55a7065018ac70e1e425de70a733e4137208b3a59b8ffb9aa136",
+      "jumlah_baris_csv": 609
+    }
+  },
+  "metode": {
+    "definisi_residual": "residual = harga aktual - harga prediksi",
+    "toleransi_verifikasi_metrik": {
+      "r2": {
+        "absolut": 1e-09,
+        "relatif": 1e-09
+      },
+      "mae_rmse_idr": {
+        "absolut": 0.0001,
+        "relatif": 1e-09
+      },
+      "keterangan": "PASS bila selisih <= toleransi absolut ATAU <= toleransi relatif x |nilai artefak|."
+    },
+    "kuantil": "interpolasi linear pada posisi q*(n-1)",
+    "standar_deviasi_cv": "standar deviasi populasi (ddof=0) untuk memverifikasi std tersimpan",
+    "kelompok_bukti_terbatas": "n < 5"
+  },
+  "hasil_evaluasi_asli_proyek": {
+    "train": {
+      "r2": 0.8823483348048987,
+      "mae": 12191521.612236023,
+      "rmse": 22609854.650797337
+    },
+    "test": {
+      "r2": 0.6595711365569137,
+      "mae": 19863289.832993325,
+      "rmse": 40643272.232623026
+    },
+    "baseline": {
+      "r2": -0.024752983126433925,
+      "mae": 50600338.30410341,
+      "rmse": 70515578.70025057
+    },
+    "cross_validation": {
+      "basic": {
+        "features": [
+          "brand",
+          "production_year",
+          "mileage",
+          "transmission"
+        ],
+        "fold_r2": [
+          0.35232604419536184,
+          0.3141885832377147,
+          0.23453070809886867,
+          0.21305712800147503,
+          0.2253631112128831
+        ],
+        "mean_r2": 0.26789311494926066,
+        "std_r2": 0.055138057271415485,
+        "fold_mae": [
+          41103255.757001586,
+          40524932.5868606,
+          41618515.91179697,
+          39181434.962703526,
+          37967230.95169396
+        ],
+        "mean_mae": 40079074.03401133,
+        "std_mae": 1332910.8336724092,
+        "fold_rmse": [
+          59539330.45984686,
+          60837903.81083842,
+          54991888.29866892,
+          52395213.17447417,
+          50288273.262365155
+        ],
+        "mean_rmse": 55610521.8012387,
+        "std_rmse": 4044955.0463665486
+      },
+      "extended": {
+        "features": [
+          "brand",
+          "production_year",
+          "mileage",
+          "transmission",
+          "model",
+          "location",
+          "rear_camera",
+          "sun_roof",
+          "auto_retract_mirror",
+          "electric_parking_brake",
+          "map_navigator",
+          "vehicle_stability_control",
+          "keyless_push_start",
+          "sports_mode",
+          "camera_360_view",
+          "power_sliding_door",
+          "auto_cruise_control"
+        ],
+        "fold_r2": [
+          0.5921782265512338,
+          0.6090947769416113,
+          0.22399645544568658,
+          0.6281192553037827,
+          0.6776720977473667
+        ],
+        "mean_r2": 0.5462121623979362,
+        "std_r2": 0.16363407380047404,
+        "fold_mae": [
+          24682614.772306178,
+          26893775.386375464,
+          32456088.273714025,
+          22364805.384219956,
+          21303221.017494943
+        ],
+        "mean_mae": 25540100.966822114,
+        "std_mae": 3960612.356162414,
+        "fold_rmse": [
+          47245552.72784203,
+          45931182.15561442,
+          55368989.63890321,
+          36018187.50932415,
+          32438934.978155617
+        ],
+        "mean_rmse": 43400569.40196788,
+        "std_rmse": 8235143.863991593
+      }
+    },
+    "deployment_support_asli": {
+      "supported_test_rows": 100,
+      "unsupported_test_rows": 22,
+      "supported_fraction": 0.819672131147541,
+      "supported_test_metrics": {
+        "r2": 0.7565043316129525,
+        "mae": 15110535.10028509,
+        "rmse": 29597531.407287695
+      },
+      "description": "Metrik test utama mencakup seluruh test set termasuk varian baru. API menolak kategori dan kombinasi di luar training."
+    },
+    "design_matrix_asli": {
+      "columns": 125,
+      "rank": 122,
+      "condition_number": 3.938033499889858e+16
+    },
+    "interval_asli": {
+      "method": null,
+      "target_coverage": null,
+      "actual_coverage": null
+    },
+    "keterangan": "Nilai pada blok ini disalin apa adanya dari artefak proyek untuk pembanding. Blok ini bukan hasil hitung ulang script."
+  },
+  "verifikasi_ulang": {
+    "metrik_testing_hitung_ulang": {
+      "n": 122,
+      "r2": 0.6595711365569136,
+      "mae": 19863289.83299332,
+      "rmse": 40643272.232623026,
+      "median_absolute_error": 8745009.638871327,
+      "mean_residual_actual_minus_predicted": 4565804.098074341
+    },
+    "pemeriksaan": [
+      {
+        "pemeriksaan": "R2 testing (122 pasangan tersimpan)",
+        "nilai_hitung_ulang": 0.6595711365569136,
+        "nilai_artefak_asli": 0.6595711365569137,
+        "selisih_absolut": 1.1102230246251565e-16,
+        "selisih_relativ": 1.6832498620554124e-16,
+        "toleransi_absolut": 1e-09,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "MAE testing (IDR)",
+        "nilai_hitung_ulang": 19863289.83299332,
+        "nilai_artefak_asli": 19863289.832993325,
+        "selisih_absolut": 3.725290298461914e-09,
+        "selisih_relativ": 1.875464905251562e-16,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "RMSE testing (IDR)",
+        "nilai_hitung_ulang": 40643272.232623026,
+        "nilai_artefak_asli": 40643272.232623026,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "Jumlah pasangan testing tersimpan",
+        "nilai_hitung_ulang": 122,
+        "nilai_artefak_asli": 122,
+        "selisih_absolut": 0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0,
+        "toleransi_relativ": 0,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "Total hitungan histogram residual tersimpan",
+        "nilai_hitung_ulang": 122,
+        "nilai_artefak_asli": 122,
+        "selisih_absolut": 0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0,
+        "toleransi_relativ": 0,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "Jumlah prediksi nonpositif (predicted <= 0)",
+        "nilai_hitung_ulang": 0,
+        "nilai_artefak_asli": 0,
+        "selisih_absolut": 0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0,
+        "toleransi_relativ": 0,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "Kuantil |error| 0.5 (IDR)",
+        "nilai_hitung_ulang": 8745009.638871327,
+        "nilai_artefak_asli": 8745009.638871327,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "Kuantil |error| 0.9 (IDR)",
+        "nilai_hitung_ulang": 43007644.79680044,
+        "nilai_artefak_asli": 43007644.79680044,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "Kuantil |error| 0.95 (IDR)",
+        "nilai_hitung_ulang": 77172196.86181918,
+        "nilai_artefak_asli": 77172196.8618192,
+        "selisih_absolut": 1.4901161193847656e-08,
+        "selisih_relativ": 1.930897628912775e-16,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "Korelasi |residual| vs fitted",
+        "nilai_hitung_ulang": 0.257939380510193,
+        "nilai_artefak_asli": 0.257939380510193,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 1e-09,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV basic: mean r2",
+        "nilai_hitung_ulang": 0.26789311494926066,
+        "nilai_artefak_asli": 0.26789311494926066,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV basic: std r2",
+        "nilai_hitung_ulang": 0.055138057271415485,
+        "nilai_artefak_asli": 0.055138057271415485,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV basic: mean mae",
+        "nilai_hitung_ulang": 40079074.03401133,
+        "nilai_artefak_asli": 40079074.03401133,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV basic: std mae",
+        "nilai_hitung_ulang": 1332910.8336724092,
+        "nilai_artefak_asli": 1332910.8336724092,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV basic: mean rmse",
+        "nilai_hitung_ulang": 55610521.8012387,
+        "nilai_artefak_asli": 55610521.8012387,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV basic: std rmse",
+        "nilai_hitung_ulang": 4044955.0463665486,
+        "nilai_artefak_asli": 4044955.0463665486,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV extended: mean r2",
+        "nilai_hitung_ulang": 0.5462121623979362,
+        "nilai_artefak_asli": 0.5462121623979362,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV extended: std r2",
+        "nilai_hitung_ulang": 0.163634073800474,
+        "nilai_artefak_asli": 0.16363407380047404,
+        "selisih_absolut": 2.7755575615628914e-17,
+        "selisih_relativ": 1.6961978010443266e-16,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV extended: mean mae",
+        "nilai_hitung_ulang": 25540100.96682211,
+        "nilai_artefak_asli": 25540100.966822114,
+        "selisih_absolut": 3.725290298461914e-09,
+        "selisih_relativ": 1.4586043740787301e-16,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV extended: std mae",
+        "nilai_hitung_ulang": 3960612.356162414,
+        "nilai_artefak_asli": 3960612.356162414,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV extended: mean rmse",
+        "nilai_hitung_ulang": 43400569.40196788,
+        "nilai_artefak_asli": 43400569.40196788,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "CV extended: std rmse",
+        "nilai_hitung_ulang": 8235143.863991593,
+        "nilai_artefak_asli": 8235143.863991593,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "Jumlah observasi didukung API (hitung ulang)",
+        "nilai_hitung_ulang": 100,
+        "nilai_artefak_asli": 100,
+        "selisih_absolut": 0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0,
+        "toleransi_relativ": 0,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "MAE subset didukung API (IDR)",
+        "nilai_hitung_ulang": 15110535.10028509,
+        "nilai_artefak_asli": 15110535.10028509,
+        "selisih_absolut": 0.0,
+        "selisih_relativ": 0.0,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "RMSE subset didukung API (IDR)",
+        "nilai_hitung_ulang": 29597531.407287687,
+        "nilai_artefak_asli": 29597531.407287695,
+        "selisih_absolut": 7.450580596923828e-09,
+        "selisih_relativ": 2.5172979781311416e-16,
+        "toleransi_absolut": 0.0001,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      },
+      {
+        "pemeriksaan": "R2 subset didukung API",
+        "nilai_hitung_ulang": 0.7565043316129526,
+        "nilai_artefak_asli": 0.7565043316129525,
+        "selisih_absolut": 1.1102230246251565e-16,
+        "selisih_relativ": 1.4675699506677455e-16,
+        "toleransi_absolut": 1e-09,
+        "toleransi_relativ": 1e-09,
+        "status": "PASS"
+      }
+    ],
+    "jumlah_pass": 26,
+    "jumlah_fail": 0,
+    "status_keseluruhan": "PASS"
+  },
+  "analisis_tambahan_tarisha": {
+    "generalisasi": {
+      "selisih_r2_training_minus_testing": 0.22277719824798503,
+      "persentase_kenaikan_mae_testing_terhadap_training": 62.927077232570625,
+      "persentase_kenaikan_rmse_testing_terhadap_training": 79.75910442745699,
+      "persentase_penurunan_mae_testing_terhadap_baseline": 60.74474895085332,
+      "persentase_penurunan_rmse_testing_terhadap_baseline": 42.36270483521026,
+      "catatan": "Persentase adalah aritmetika turunan dari metrik asli tersimpan. Kesenjangan training-testing dibaca sebagai indikasi gap generalisasi; script ini tidak menyimpulkan overfitting secara definitif hanya dari kesenjangan tersebut."
+    },
+    "variasi_cross_validation": {
+      "basic": {
+        "n_fold": 5,
+        "mean_r2": 0.26789311494926066,
+        "std_r2": 0.055138057271415485,
+        "mean_mae": 40079074.03401133,
+        "mean_rmse": 55610521.8012387,
+        "std_rmse": 4044955.0463665486,
+        "koefisien_variasi_rmse_persen": 7.273722517519065,
+        "r2_fold_min": 0.21305712800147503,
+        "r2_fold_max": 0.35232604419536184,
+        "r2_rentang": 0.13926891619388682,
+        "rmse_fold_min": 50288273.262365155,
+        "rmse_fold_max": 60837903.81083842,
+        "rmse_rentang": 10549630.548473269,
+        "mae_fold_min": 37967230.95169396,
+        "mae_fold_max": 41618515.91179697,
+        "fold_r2_terendah": 4,
+        "fold_rmse_tertinggi": 2
+      },
+      "extended": {
+        "n_fold": 5,
+        "mean_r2": 0.5462121623979362,
+        "std_r2": 0.16363407380047404,
+        "mean_mae": 25540100.966822114,
+        "mean_rmse": 43400569.40196788,
+        "std_rmse": 8235143.863991593,
+        "koefisien_variasi_rmse_persen": 18.97473691582072,
+        "r2_fold_min": 0.22399645544568658,
+        "r2_fold_max": 0.6776720977473667,
+        "r2_rentang": 0.4536756423016801,
+        "rmse_fold_min": 32438934.978155617,
+        "rmse_fold_max": 55368989.63890321,
+        "rmse_rentang": 22930054.66074759,
+        "mae_fold_min": 21303221.017494943,
+        "mae_fold_max": 32456088.273714025,
+        "fold_r2_terendah": 3,
+        "fold_rmse_tertinggi": 3
+      }
+    },
+    "pemetaan_dan_cakupan_api": {
+      "metode_pemetaan": "Gabungan source_record_hash pada visualization.actual_vs_predicted dengan source_record_hash pada data_bersih.csv; himpunan training diturunkan dari reproducibility.train_hashes. Urutan baris CSV tidak dipakai dan harga tidak dipakai sebagai kunci gabungan.",
+      "pemetaan_terverifikasi": true,
+      "ketidakcocokan": {
+        "hash_tidak_ada_di_test_hashes_metadata": 0,
+        "hash_tidak_ada_di_csv": 0,
+        "harga_tidak_cocok_csv_vs_pasangan": 0,
+        "hash_kosong_pada_pasangan": 0
+      },
+      "hash_ganda_di_csv": 0,
+      "jumlah_hash_test_metadata": 122,
+      "jumlah_hash_training_metadata": 487,
+      "persetujuan_dua_sumber_aturan_dukungan": {
+        "observasi_disepakati": 122,
+        "dari": 122,
+        "sumber_pertama": "train_hashes gabung data_bersih.csv (aturan notebook Cell [37])",
+        "sumber_kedua": "supported_categories + brand_models pada model_metadata.json (aturan ml_service.py)"
+      }
+    },
+    "cakupan_api_per_kelompok": {
+      "seluruh_testing": {
+        "n": 122,
+        "r2": 0.6595711365569136,
+        "mae": 19863289.83299332,
+        "rmse": 40643272.232623026,
+        "median_absolute_error": 8745009.638871327,
+        "mean_residual_actual_minus_predicted": 4565804.098074341,
+        "catatan_r2": "",
+        "status_bukti": "memenuhi_ambang_pelaporan"
+      },
+      "didukung_api": {
+        "n": 100,
+        "r2": 0.7565043316129526,
+        "mae": 15110535.10028509,
+        "rmse": 29597531.407287687,
+        "median_absolute_error": 6880681.589569889,
+        "mean_residual_actual_minus_predicted": 3387348.3881044374,
+        "catatan_r2": "",
+        "status_bukti": "memenuhi_ambang_pelaporan"
+      },
+      "tidak_didukung_api": {
+        "n": 22,
+        "r2": 0.5063157095428137,
+        "mae": 41466720.43621254,
+        "rmse": 71961932.47064881,
+        "median_absolute_error": 25370888.062286504,
+        "mean_residual_actual_minus_predicted": 9922420.961573903,
+        "catatan_r2": "",
+        "status_bukti": "memenuhi_ambang_pelaporan"
+      }
+    },
+    "batas_segmen_harga_tercile": {
+      "batas_kuantil_1_3_idr": 158000000.0,
+      "batas_kuantil_2_3_idr": 210000000.0,
+      "minimum_aktual_idr": 78000000.0,
+      "maksimum_aktual_idr": 542000000.0,
+      "metode": "Kuantil pada harga aktual 122 observasi testing dengan interpolasi linear; kelompok bawah: aktual <= batas 1/3; tengah: batas 1/3 < aktual <= batas 2/3; atas: aktual > batas 2/3. Jumlah per kelompok dapat tidak persis sama karena nilai tercile terinterpolasi dan adanya harga yang sama.",
+      "jumlah_per_kelompok": {
+        "Tercile bawah": 42,
+        "Tercile tengah": 40,
+        "Tercile atas": 40
+      }
+    },
+    "error_ekstrem": {
+      "kontribusi_sse_5_terbesar_persen": 72.17181984499899,
+      "daftar": [
+        {
+          "kategori": "terbesar",
+          "peringkat": 1,
+          "source_record_hash": "9532cda312bba982cddde09c8dfcb12f01ce02e8b6199ea6762541b62082d4e2",
+          "brand": "Toyota",
+          "model": "FORTUNER VRZ GR SPORT 2.8",
+          "production_year": 2022,
+          "mileage": 15713,
+          "transmission": "Automatic",
+          "location": "Jakarta Timur",
+          "status_api": "Tidak didukung API",
+          "segmen_harga": "Tercile atas",
+          "harga_aktual_idr": 542000000.0,
+          "harga_prediksi_idr": 251732982.9151762,
+          "residual_idr": 290267017.0848238,
+          "absolute_error_idr": 290267017.0848238,
+          "kontribusi_sse_persen": 41.80788683378564
+        },
+        {
+          "kategori": "terbesar",
+          "peringkat": 2,
+          "source_record_hash": "1fde85f24d055b4d18dc50e31c1620d31949193e5b369705ed634e3de7064a6e",
+          "brand": "Mitsubishi",
+          "model": "PAJERO SPORT DAKAR ULTIMATE 4X2 2.4",
+          "production_year": 2018,
+          "mileage": 73296,
+          "transmission": "Automatic",
+          "location": "Jakarta Timur",
+          "status_api": "Didukung API",
+          "segmen_harga": "Tercile atas",
+          "harga_aktual_idr": 428000000.0,
+          "harga_prediksi_idr": 266191922.49924728,
+          "residual_idr": 161808077.50075272,
+          "absolute_error_idr": 161808077.50075272,
+          "kontribusi_sse_persen": 12.991617715529404
+        },
+        {
+          "kategori": "terbesar",
+          "peringkat": 3,
+          "source_record_hash": "0038324474645b4400533e07eb1ddbb3ca47425f1f80894e3cfd36edd6242888",
+          "brand": "Toyota",
+          "model": "KIJANG INNOVA REBORN G 2.4",
+          "production_year": 2019,
+          "mileage": 57910,
+          "transmission": "Automatic",
+          "location": "Bogor",
+          "status_api": "Didukung API",
+          "segmen_harga": "Tercile atas",
+          "harga_aktual_idr": 340000000.0,
+          "harga_prediksi_idr": 208068253.48082492,
+          "residual_idr": 131931746.51917508,
+          "absolute_error_idr": 131931746.51917508,
+          "kontribusi_sse_persen": 8.636970978842047
+        },
+        {
+          "kategori": "terbesar",
+          "peringkat": 4,
+          "source_record_hash": "331538db6e21165f2fdac90f64ed40c0b3dc841629a4bf7576a673121118d64e",
+          "brand": "Toyota",
+          "model": "AGYA GR SPORT 1.2",
+          "production_year": 2022,
+          "mileage": 22803,
+          "transmission": "Automatic",
+          "location": "Tangerang Selatan",
+          "status_api": "Didukung API",
+          "segmen_harga": "Tercile bawah",
+          "harga_aktual_idr": 154000000.0,
+          "harga_prediksi_idr": 257254795.78252578,
+          "residual_idr": -103254795.78252578,
+          "absolute_error_idr": 103254795.78252578,
+          "kontribusi_sse_persen": 5.290336551489003
+        },
+        {
+          "kategori": "terbesar",
+          "peringkat": 5,
+          "source_record_hash": "14b2a5b55567a3b5d0ab59feccbc72abb9ee8643192d0bde38d6f9752b4bf3c3",
+          "brand": "Toyota",
+          "model": "AGYA TRD SPORTIVO 1.0",
+          "production_year": 2015,
+          "mileage": 112888,
+          "transmission": "Manual",
+          "location": "Bogor",
+          "status_api": "Tidak didukung API",
+          "segmen_harga": "Tercile bawah",
+          "harga_aktual_idr": 82000000.0,
+          "harga_prediksi_idr": 165322767.0883241,
+          "residual_idr": -83322767.0883241,
+          "absolute_error_idr": 83322767.0883241,
+          "kontribusi_sse_persen": 3.445007765352903
+        },
+        {
+          "kategori": "terkecil",
+          "peringkat": 1,
+          "source_record_hash": "3ddae104750369ab97115154700babe6dfe92b9bd59e41d6dee66369986bab50",
+          "brand": "Honda",
+          "model": "HR-V SE 1.5",
+          "production_year": 2018,
+          "mileage": 62209,
+          "transmission": "Automatic",
+          "location": "Bekasi",
+          "status_api": "Didukung API",
+          "segmen_harga": "Tercile atas",
+          "harga_aktual_idr": 254000000.0,
+          "harga_prediksi_idr": 253959281.6847192,
+          "residual_idr": 40718.3152807951,
+          "absolute_error_idr": 40718.3152807951,
+          "kontribusi_sse_persen": 8.227017829444024e-07
+        },
+        {
+          "kategori": "terkecil",
+          "peringkat": 2,
+          "source_record_hash": "656de22bf7a96f61fc5d622dcfe292cf4098f6a9bc2e1b208bf2633eaff94694",
+          "brand": "Nissan",
+          "model": "GRAND LIVINA XV 1.5",
+          "production_year": 2018,
+          "mileage": 98416,
+          "transmission": "Automatic",
+          "location": "Jakarta Utara",
+          "status_api": "Didukung API",
+          "segmen_harga": "Tercile bawah",
+          "harga_aktual_idr": 148000000.0,
+          "harga_prediksi_idr": 147866533.65654427,
+          "residual_idr": 133466.34345573187,
+          "absolute_error_idr": 133466.34345573187,
+          "kontribusi_sse_persen": 8.839065694057546e-06
+        },
+        {
+          "kategori": "terkecil",
+          "peringkat": 3,
+          "source_record_hash": "1ddac701cb2904b23757e22db329853de89cf06360f555ba78228e586a68a44c",
+          "brand": "Mitsubishi",
+          "model": "ECLIPSE CROSS ULTIMATE 1.5",
+          "production_year": 2020,
+          "mileage": 42516,
+          "transmission": "Automatic",
+          "location": "Bogor",
+          "status_api": "Tidak didukung API",
+          "segmen_harga": "Tercile atas",
+          "harga_aktual_idr": 355000000.0,
+          "harga_prediksi_idr": 355176017.76909524,
+          "residual_idr": -176017.76909524202,
+          "absolute_error_idr": 176017.76909524202,
+          "kontribusi_sse_persen": 1.537361006835458e-05
+        },
+        {
+          "kategori": "terkecil",
+          "peringkat": 4,
+          "source_record_hash": "7e3818dd5559cdc1d8e63ab892dd9c052a7544fb8b129011a6206fde59e0eabe",
+          "brand": "Daihatsu",
+          "model": "AYLA R 1.2",
+          "production_year": 2019,
+          "mileage": 10301,
+          "transmission": "Manual",
+          "location": "Tangerang Selatan",
+          "status_api": "Didukung API",
+          "segmen_harga": "Tercile bawah",
+          "harga_aktual_idr": 114000000.0,
+          "harga_prediksi_idr": 114200173.82710448,
+          "residual_idr": -200173.82710447907,
+          "absolute_error_idr": 200173.82710447907,
+          "kontribusi_sse_persen": 1.9882794411496042e-05
+        },
+        {
+          "kategori": "terkecil",
+          "peringkat": 5,
+          "source_record_hash": "b6b7ddc6a6a2ed5f8668e1bf47cee5c883a36b7c0dc8d6b0a8191468a39d36e3",
+          "brand": "Mitsubishi",
+          "model": "XPANDER ULTIMATE 1.5",
+          "production_year": 2018,
+          "mileage": 82596,
+          "transmission": "Automatic",
+          "location": "Jakarta Utara",
+          "status_api": "Didukung API",
+          "segmen_harga": "Tercile atas",
+          "harga_aktual_idr": 213000000.0,
+          "harga_prediksi_idr": 212767056.0612154,
+          "residual_idr": 232943.9387845993,
+          "absolute_error_idr": 232943.9387845993,
+          "kontribusi_sse_persen": 2.6925617132544398e-05
+        }
+      ]
+    },
+    "sensitivitas_mengeluarkan_error_terbesar": [
+      {
+        "jumlah_error_terbesar_dikeluarkan": 0,
+        "n_tersisa": 122,
+        "r2": 0.6595711365569136,
+        "mae": 19863289.83299332,
+        "rmse": 40643272.232623026,
+        "catatan": "Seluruh testing (referensi)"
+      },
+      {
+        "jumlah_error_terbesar_dikeluarkan": 1,
+        "n_tersisa": 121,
+        "r2": 0.7495701942638473,
+        "mae": 17628548.285457533,
+        "rmse": 31132067.29233634,
+        "catatan": "Mengeluarkan 1 observasi error absolut terbesar secara kumulatif dari perhitungan metrik; bukan dataset baru dan bukan metrik utama."
+      },
+      {
+        "jumlah_error_terbesar_dikeluarkan": 2,
+        "n_tersisa": 120,
+        "r2": 0.77815963092146,
+        "mae": 16427052.208663404,
+        "rmse": 27551773.28484683,
+        "catatan": "Mengeluarkan 2 observasi error absolut terbesar secara kumulatif dari perhitungan metrik; bukan dataset baru dan bukan metrik utama."
+      },
+      {
+        "jumlah_error_terbesar_dikeluarkan": 3,
+        "n_tersisa": 119,
+        "r2": 0.8095815251406425,
+        "mae": 15456424.525381794,
+        "rmse": 24883938.93222676,
+        "catatan": "Mengeluarkan 3 observasi error absolut terbesar secara kumulatif dari perhitungan metrik; bukan dataset baru dan bukan metrik utama."
+      },
+      {
+        "jumlah_error_terbesar_dikeluarkan": 4,
+        "n_tersisa": 118,
+        "r2": 0.8367089100340008,
+        "mae": 14712370.531677183,
+        "rmse": 23110729.540051263,
+        "catatan": "Mengeluarkan 4 observasi error absolut terbesar secara kumulatif dari perhitungan metrik; bukan dataset baru dan bukan metrik utama."
+      },
+      {
+        "jumlah_error_terbesar_dikeluarkan": 5,
+        "n_tersisa": 117,
+        "r2": 0.8504844970430069,
+        "mae": 14125956.885893878,
+        "rmse": 21893644.08993629,
+        "catatan": "Mengeluarkan 5 observasi error absolut terbesar secara kumulatif dari perhitungan metrik; bukan dataset baru dan bukan metrik utama."
+      }
+    ],
+    "bootstrap": {
+      "metode": "percentile bootstrap",
+      "jumlah_iterasi": 2000,
+      "random_seed": 42,
+      "confidence_level": 0.95,
+      "unit_resampling": "kelompok vehicle_group dari data_bersih.csv via source_record_hash",
+      "jumlah_kelompok": 122,
+      "ukuran_kelompok_maksimum": 1,
+      "semua_kelompok_tunggal": true,
+      "catatan_kelompok_tunggal": "Seluruh kelompok testing berisi satu observasi, sehingga resampling kelompok setara dengan resampling per observasi. Keterbatasan ini dilaporkan apa adanya.",
+      "replikasi_r2_tidak_valid": 0,
+      "penanganan_r2_tidak_valid": "Replikasi dengan SS_tot = 0 (varians harga aktual nol) tidak memiliki R2 terdefinisi; replikasi tersebut dikeluarkan dari distribusi R2 bootstrap dan jumlahnya dilaporkan.",
+      "interval_r2": {
+        "batas_bawah": 0.5281858052580785,
+        "batas_atas": 0.8244765841998193,
+        "n_replikasi_valid": 2000
+      },
+      "interval_mae_idr": {
+        "batas_bawah": 14415960.877827978,
+        "batas_atas": 26683571.062909957,
+        "n_replikasi_valid": 2000
+      },
+      "interval_rmse_idr": {
+        "batas_bawah": 24458218.945779145,
+        "batas_atas": 57402170.21168465,
+        "n_replikasi_valid": 2000
+      },
+      "interpretasi": "Interval bersifat kondisional terhadap model yang sudah dilatih dan sampel testing yang tersedia, dengan asumsi resampling observasi/kelompok sebagaimana di atas. Interval ini bukan prediction interval bagi harga satu kendaraan, dan tidak mencakup ketidakpastian retraining, pemilihan split berbeda, maupun perubahan distribusi pasar."
+    }
+  },
+  "error_per_grup": [
+    {
+      "jenis_kelompok": "segmen_harga",
+      "nama_kelompok": "Tercile bawah",
+      "n": 42,
+      "r2": -0.7787391520243068,
+      "mae_idr": 15655496.353693854,
+      "rmse_idr": 27673745.54197248,
+      "median_absolute_error_idr": 7950469.402385406,
+      "mean_residual_idr": -5750992.543454281,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "segmen_harga",
+      "nama_kelompok": "Tercile tengah",
+      "n": 40,
+      "r2": 0.07316942134863458,
+      "mae_idr": 12428549.771153862,
+      "rmse_idr": 16727370.931286313,
+      "median_absolute_error_idr": 8466823.7519743,
+      "mean_residual_idr": -428395.93726906664,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "segmen_harga",
+      "nama_kelompok": "Tercile atas",
+      "n": 40,
+      "r2": 0.13069068884080381,
+      "mae_idr": 31716213.048097216,
+      "rmse_idr": 62883126.2899937,
+      "median_absolute_error_idr": 10225163.18399769,
+      "mean_residual_idr": 20392640.607022803,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "utama",
+      "nama_kelompok": "Seluruh testing",
+      "n": 122,
+      "r2": 0.6595711365569136,
+      "mae_idr": 19863289.83299332,
+      "rmse_idr": 40643272.232623026,
+      "median_absolute_error_idr": 8745009.638871327,
+      "mean_residual_idr": 4565804.098074341,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Daihatsu",
+      "n": 23,
+      "r2": 0.6727431575907117,
+      "mae_idr": 16298917.794617932,
+      "rmse_idr": 23616925.680872735,
+      "median_absolute_error_idr": 11162091.722819358,
+      "mean_residual_idr": 5202517.04740751,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Datsun",
+      "n": 1,
+      "r2": null,
+      "mae_idr": 3854133.071372241,
+      "rmse_idr": 3854133.071372241,
+      "median_absolute_error_idr": 3854133.071372241,
+      "mean_residual_idr": -3854133.071372241,
+      "status_bukti": "bukti_terbatas",
+      "catatan": "R2 tidak dilaporkan: jumlah observasi kurang dari 5 (bukti terbatas)."
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Honda",
+      "n": 31,
+      "r2": 0.8792727948540721,
+      "mae_idr": 12217908.779279912,
+      "rmse_idr": 18896864.159567542,
+      "median_absolute_error_idr": 6185831.8458972275,
+      "mean_residual_idr": -4748559.048298413,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Hyundai",
+      "n": 1,
+      "r2": null,
+      "mae_idr": 61471959.884830594,
+      "rmse_idr": 61471959.884830594,
+      "median_absolute_error_idr": 61471959.884830594,
+      "mean_residual_idr": -61471959.884830594,
+      "status_bukti": "bukti_terbatas",
+      "catatan": "R2 tidak dilaporkan: jumlah observasi kurang dari 5 (bukti terbatas)."
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Mazda",
+      "n": 3,
+      "r2": null,
+      "mae_idr": 15989577.381306222,
+      "rmse_idr": 24472775.720201015,
+      "median_absolute_error_idr": 5515437.282164156,
+      "mean_residual_idr": 12027459.05692646,
+      "status_bukti": "bukti_terbatas",
+      "catatan": "R2 tidak dilaporkan: jumlah observasi kurang dari 5 (bukti terbatas)."
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Mitsubishi",
+      "n": 16,
+      "r2": 0.4637482095774933,
+      "mae_idr": 18417960.77822829,
+      "rmse_idr": 45057450.75047614,
+      "median_absolute_error_idr": 4365669.458944187,
+      "mean_residual_idr": 14762294.484564373,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Nissan",
+      "n": 6,
+      "r2": 0.7412189741554178,
+      "mae_idr": 9046404.109809374,
+      "rmse_idr": 12746143.169507964,
+      "median_absolute_error_idr": 6811489.466852739,
+      "mean_residual_idr": -4297156.17599009,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Suzuki",
+      "n": 9,
+      "r2": 0.5213699110827557,
+      "mae_idr": 12775757.515712954,
+      "rmse_idr": 18057768.352203492,
+      "median_absolute_error_idr": 6549201.4325428605,
+      "mean_residual_idr": 3732745.6697588265,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Toyota",
+      "n": 28,
+      "r2": 0.4791313744550916,
+      "mae_idr": 34729222.60563588,
+      "rmse_idr": 68586282.63086782,
+      "median_absolute_error_idr": 10780437.251514375,
+      "mean_residual_idr": 10407030.485250069,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "merek",
+      "nama_kelompok": "Wuling",
+      "n": 4,
+      "r2": null,
+      "mae_idr": 30007601.345360905,
+      "rmse_idr": 31359267.835710164,
+      "median_absolute_error_idr": 28069561.055496424,
+      "mean_residual_idr": 19603478.7113626,
+      "status_bukti": "bukti_terbatas",
+      "catatan": "R2 tidak dilaporkan: jumlah observasi kurang dari 5 (bukti terbatas)."
+    },
+    {
+      "jenis_kelompok": "transmisi",
+      "nama_kelompok": "Automatic",
+      "n": 94,
+      "r2": 0.5784506947456356,
+      "mae_idr": 20869157.31587983,
+      "rmse_idr": 44304780.42100528,
+      "median_absolute_error_idr": 7571010.640960038,
+      "mean_residual_idr": 5149634.042071886,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "transmisi",
+      "nama_kelompok": "Manual",
+      "n": 28,
+      "r2": 0.7052523935020265,
+      "mae_idr": 16486448.997588614,
+      "rmse_idr": 24651097.5430352,
+      "median_absolute_error_idr": 10527433.187578984,
+      "mean_residual_idr": 2605803.571796869,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "dukungan_api",
+      "nama_kelompok": "Didukung API",
+      "n": 100,
+      "r2": 0.7565043316129526,
+      "mae_idr": 15110535.10028509,
+      "rmse_idr": 29597531.407287687,
+      "median_absolute_error_idr": 6880681.589569889,
+      "mean_residual_idr": 3387348.3881044374,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    },
+    {
+      "jenis_kelompok": "dukungan_api",
+      "nama_kelompok": "Tidak didukung API",
+      "n": 22,
+      "r2": 0.5063157095428137,
+      "mae_idr": 41466720.43621254,
+      "rmse_idr": 71961932.47064881,
+      "median_absolute_error_idr": 25370888.062286504,
+      "mean_residual_idr": 9922420.961573903,
+      "status_bukti": "memenuhi_ambang_pelaporan",
+      "catatan": ""
+    }
+  ],
+  "belum_dapat_dilakukan_atau_tidak_dikerjakan_script_ini": [
+    "Metrik training dan baseline tidak dihitung ulang oleh script ini (memerlukan data training dan pelatihan); nilai keduanya dikutip dari artefak asli dan hanya dibandingkan secara aritmetika.",
+    "Fold-level cross-validation tidak dijalankan ulang; script ini hanya memverifikasi mean/std dari fold metrics yang tersimpan dan menganalisis variasi antar-fold tersebut.",
+    "Rank, condition number, dan koefisien (model_metadata.json) tidak dihitung ulang karena memerlukan matriks transformasi hasil pipeline; nilai tersebut dikutip dari artefak asli.",
+    "Interval prediksi individual belum dikalibrasi pada proyek (interval.status pada artefak asli tetap null) dan tidak dibuat oleh script ini.",
+    "Tidak ada prediction memakai PKL dan tidak ada retraining pada script ini."
+  ],
+  "visualisasi": {
+    "folder": "evaluation/visualisasi/",
+    "file": [
+      "01_perbandingan_metrik.png",
+      "02_evaluasi_cakupan_api.png",
+      "03_error_per_merek.png",
+      "04_error_per_segmen_harga.png",
+      "05_sensitivitas_error_ekstrem.png",
+      "06_bootstrap_confidence_interval.png"
+    ],
+    "matplotlib_tersedia": true,
+    "catatan": "Grafik dibuat dari angka hasil analisis script ini pada 300 DPI."
+  }
+}
