@@ -1,0 +1,16 @@
+jenis,item,path_relatif,status_keberadaan,ukuran_bytes,sha256,catatan
+Dokumentasi,README.md,README.md,ADA,16519,c050918ddad39f56c7caa87d01fdd636b6a637186d376322e9a5480b91e9e8aa,"Dokumentasi utama proyek, arsitektur, instalasi, 19 endpoint"
+Dokumentasi,app/frontend/README.md,app/frontend/README.md,ADA,12332,fb5c2770b92774d77c6d1050630d85484183a94e746b687c350f0a99f0a521ed,"Panduan frontend Svelte 5, 7 menu, 9 halaman, UI/UX"
+Notebook,notebook/analisis_crisp_dm.ipynb,notebook/analisis_crisp_dm.ipynb,ADA,1107108,b7a764cefd6fa3f90748a4f1331f2896cc8753acfde5d9d15b488f3a50336e25,Notebook 6 tahap CRISP-DM (29 Markdown + 25 Code cells)
+Dokumentasi Gap,docs/DATABASE_DESIGN.md,docs/DATABASE_DESIGN.md,TIDAK_ADA_DI_ROOT,0,-,Direferensikan README.md; draft pelengkap disusun di qa_documentation/dokumentasi_teknis/
+Dokumentasi Gap,docs/FRONTEND_INTEGRATION.md,docs/FRONTEND_INTEGRATION.md,TIDAK_ADA_DI_ROOT,0,-,Direferensikan README.md; draft pelengkap disusun di qa_documentation/dokumentasi_teknis/
+UI Route,Dashboard (+page.svelte),app/frontend/src/routes/+page.svelte,ADA,8623,ed10995212357899477e167f897582ca10993e4f597696b0c7c723942607dd11,"Analisis harga pasar, KPI, histogram, bar, scatter, heatmap"
+UI Route,Prediksi Harga (prediction/+page.svelte),app/frontend/src/routes/prediction/+page.svelte,ADA,13183,8250f0071a783c91db9a2d70403defcdf4fb717b5205f74002fd3145720e0253,"Form 17 fitur, tombol contoh, prediksi tunggal/batch, benchmark historis"
+UI Route,Perbandingan Mobil (comparison/+page.svelte),app/frontend/src/routes/comparison/+page.svelte,ADA,9116,fc6147b1acd8e89daeebdd803dedb0fcf3d5efd6e34ebb695191ab687744c165,Perbandingan 2-5 mobil & grafik grouped bar
+UI Route,Simulasi Harga (simulation/+page.svelte),app/frontend/src/routes/simulation/+page.svelte,ADA,11265,c3cd1dba9c65988d1adbad0c8a6104c7f88de10ae80c64735ffef2126bd83461,Simulasi perubahan spesifikasi terhadap baseline
+UI Route,Eksplorasi Mobil (cars/+page.svelte),app/frontend/src/routes/cars/+page.svelte,ADA,5115,11659b956160a2f8caddff7290b0164bda9b95f5097d912e4f2d45d87ddb36b4,"Pencarian, filter, sorting, pagination & detail /cars/[id]"
+UI Route,Riwayat Prediksi (history/+page.svelte),app/frontend/src/routes/history/+page.svelte,ADA,5599,ee00a2052a9cbf7d27120e026ee80015f7e6ae6ca089e8c0cde2a9bffda52326,Daftar riwayat prediksi MySQL & detail snapshot /history/[id]
+UI Route,Dataset & Model (model/+page.svelte),app/frontend/src/routes/model/+page.svelte,ADA,24514,122c0185dbc87ceff3d7bc666c76a34715f1a066577c7e7ff3a231018a691f08,"Informasi CRISP-DM, dictionary, metrik R2/MAE/RMSE, residual & koefisien"
+UI Screenshot,dashboard-desktop.png,app/frontend/test-results/dashboard-desktop.png,ADA,174408,6e0eb9a8896527777b29b0f47f2fe696cd2f25fb4838dda5c7a688e8bb7622ce,Bukti visual tata letak desktop (1280px)
+UI Screenshot,dashboard-mobile.png,app/frontend/test-results/dashboard-mobile.png,ADA,141462,f50dcc570377ec282dbaee9c4e1f598720d6770f6fc5da12f92a5bdc68a65820,Bukti visual tata letak mobile light mode (390px)
+UI Screenshot,dashboard-mobile-dark.png,app/frontend/test-results/dashboard-mobile-dark.png,ADA,159876,f8111489178aa1c34971e2411f7c3a96ac16eaf5dd95c625871f324adef00aa5,Bukti visual tata letak mobile dark mode (390px)
